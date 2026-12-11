@@ -126,7 +126,7 @@ function renderMarkersOnly() {
 // 加载数据并渲染左侧列表
 async function loadData() {
     try {
-        const res = await fetch('../data/venues.json');
+        const res = await fetch('./venues.json');
         const data = await res.json();
         venuesFeaturesData = data.features;
         renderMarkersOnly();
