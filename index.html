@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>源深体育中心智能导览</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
     <link rel="stylesheet" href="style.css">
+    
+    <!-- 填入你的安全密钥 -->
     <script>
         window._AMapSecurityConfig = { securityJsCode: "673d12e6272d1f35ab8df49e1eacf471" };
     </script>
+    <!-- 填入你的 Key，加载插件 -->
     <script src="https://webapi.amap.com/maps?v=2.0&key=f592d48eb6f57bb9554671146246a56e&plugin=AMap.Walking"></script>
 </head>
 <body>
@@ -22,7 +24,7 @@
         <div id="venue-list" class="venue-list"></div>
     </div>
 
-    <!-- 【新增】底部路线规划面板 -->
+    <!-- 底部路线规划面板 -->
     <div id="route-planner">
         <h3>📍 行程规划助手</h3>
         <div class="planner-inputs">
@@ -53,7 +55,9 @@
         </div>
     </div>
 
+    <!-- 地图容器 -->
     <div id="map-container"></div>
+    
     <script src="app.js"></script>
 </body>
 </html>
