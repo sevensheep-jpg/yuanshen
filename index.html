@@ -7,25 +7,28 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
     <link rel="stylesheet" href="style.css">
 
-    <!-- 填入你的安全密钥 -->
     <script>
         window._AMapSecurityConfig = { securityJsCode: "673d12e6272d1f35ab8df49e1eacf471" };
     </script>
-    <!-- 填入你的 Key，加载插件 -->
     <script src="https://webapi.amap.com/maps?v=2.0&key=f592d48eb6f57bb9554671146246a56e&plugin=AMap.Walking"></script>
 </head>
 <body>
-    <!-- 左侧场馆列表 -->
-    <div id="sidebar">
+    <!-- 左侧场馆列表（可折叠） -->
+    <div id="sidebar" class="panel open">
         <div class="header">
             <h2>🏟️ 源深智能导览</h2>
             <p>点击获取场馆信息</p>
             <button id="locate-btn" style="margin-top:8px;padding:6px 14px;background:#fff;color:#1e3a8a;border:none;border-radius:15px;cursor:pointer;font-size:13px;font-weight:bold;">📍 我的位置 / 重新定位</button>
+            <button class="collapse-btn" data-target="sidebar" title="收起">—</button>
         </div>
         <div id="venue-list" class="venue-list"></div>
     </div>
-    <!-- 底部路线规划面板 -->
-    <div id="route-planner">
+    <!-- 收起后的胶囊 -->
+    <button id="sidebar-dock" class="dock" data-target="sidebar" title="展开">🏟️ 场馆列表</button>
+
+    <!-- 底部路线规划面板（可折叠） -->
+    <div id="route-planner" class="panel open">
+        <button class="collapse-btn top-right" data-target="route-planner" title="收起">—</button>
         <h3>📍 行程规划助手</h3>
         <div class="planner-inputs">
             <select id="start-select">
@@ -54,6 +57,8 @@
             <button id="route-btn">开始导航</button>
         </div>
     </div>
+    <button id="route-dock" class="dock bottom-dock" data-target="route-planner" title="展开">📍 行程规划</button>
+
     <!-- 地图容器 -->
     <div id="map-container"></div>
 
