@@ -12,8 +12,11 @@ const realCoords = {
     "V4": [121.537867, 31.229981], "V5": [121.538472, 31.231607]
 };
 const venueImages = {
-    "V1": [], "V2": ["images/venue_gym_2.jpg", "images/venue_gym_exterior.png"],
-    "V3": ["images/venue_swim_entrance.jpg"], "V4": [], "V5": ["images/venue_tennis.png"]
+    "V1": ["images/venue_chang.png"], // 体育场
+    "V2": ["images/venue_gym_2.jpg", "images/venue_gym_exterior.png"], // 体育馆
+    "V3": ["images/venue_swim_entrance.jpg", "images/venue_swim.png"], // 游泳馆
+    "V4": ["images/venue_table%26badminton.png", "images/venue_tabletennis%26badminton.png"], // 乒羽中心
+    "V5": ["images/venue_tennis.png", "images/venue_tennis2.png"] // 网球中心
 };
 const recommendGate = { "V1": "G1", "V2": "G3", "V3": "G6", "V4": "G6", "V5": "G6" };
 const venueNames = { "V1": "体育场", "V2": "体育馆", "V3": "游泳馆", "V4": "乒羽中心", "V5": "网球中心" };
