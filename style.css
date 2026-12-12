@@ -110,3 +110,40 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
     .iw-content h3 { font-size: 16px; }
     .venue-gallery img { width: 140px; height: 90px; }
 }
+/* ===== 可折叠面板（灵动岛式） ===== */
+.panel { transition: all 0.25s ease; }
+.collapse-btn {
+    position: absolute; top: 8px; right: 10px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,255,255,0.25); color: #fff;
+    border: none; cursor: pointer; font-size: 18px; line-height: 1;
+}
+.collapse-btn.top-right { position: static; margin-left: auto; background: #e8f0fe; color: #1e3a8a; }
+
+/* 收起状态：面板隐藏，只显示胶囊 */
+#sidebar.closed { display: none; }
+#route-planner.closed { display: none; }
+.dock {
+    display: none;
+    position: absolute; z-index: 1001;
+    background: #1e3a8a; color: #fff;
+    padding: 10px 18px; border-radius: 30px; border: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    cursor: pointer; font-size: 14px; font-weight: bold;
+}
+.dock.show { display: block; }
+#sidebar-dock { top: 20px; left: 20px; }
+#route-dock { bottom: 20px; left: 50%; transform: translateX(-50%); }
+
+/* 悬浮窗也加个关闭按钮样式 */
+.iw-close {
+    position: absolute; top: 8px; right: 10px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #f1f3f4; color: #5f6368; border: none;
+    cursor: pointer; font-size: 14px; line-height: 1;
+}
+
+@media screen and (max-width: 768px) {
+    #sidebar-dock { top: 10px; left: 10px; }
+    #route-dock { bottom: 10px; }
+}
