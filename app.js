@@ -144,7 +144,7 @@ function planRoute(startId, endId) {
         return;
     }
 
-    // 没有自定义路线 → 回退高德步行
+    // 没有自定义路线，回退高德步行
     if (currentPolyline) { currentPolyline.setMap(null); currentPolyline = null; }
     if (currentRouteRenderer) currentRouteRenderer.clear();
 
@@ -170,6 +170,26 @@ function planRoute(startId, endId) {
 routeBtn.onclick = () => {
     planRoute(startSelect.value, endSelect.value);
 };
+// 重新定位按钮
+const locateBtn = document.getElementById('locate-btn');
+if (locateBtn) {
+    locateBtn.onclick = () => locateAndRecommendGate();
+}
+// ===== 面板折叠/展开（灵动岛） =====
+function togglePanel(panelId) {
+    const panel = document.getElementById(panelId);
+    const dock = document.getElementById(panelId + '-dock');
+    panel.classList.toggle('closed');
+    dock.classList.toggle('show');
+}
+document.querySelectorAll('.collapse-btn').forEach(btn => {
+    btn.onclick = () => togglePanel(btn.dataset.target);
+});
+document.querySelectorAll('.dock').forEach(dock => {
+    dock.onclick = () => togglePanel(dock.dataset.target);
+});
+
+
 
 // 生成悬浮窗 HTML (包含去其他场馆的快切按钮)
 function createInfoWindowHTML(id, props) {
