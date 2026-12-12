@@ -192,9 +192,7 @@ document.querySelectorAll('.dock').forEach(dock => {
     dock.onclick = () => togglePanel(dock.dataset.target);
 });
 
-
-
-// 生成悬浮窗 HTML (包含去其他场馆的快切按钮)
+// 生成悬浮窗 HTML (包含去其他场馆的快切按钮 + 最小化)
 function createInfoWindowHTML(id, props) {
     const imgs = venueImages[id] || [];
     let imgHtml = imgs.length > 0 ? `<div class="venue-gallery">` : '';
@@ -206,25 +204,41 @@ function createInfoWindowHTML(id, props) {
             switchButtons += `<button class="switch-btn" onclick="quickNavigate('${id}', '${targetId}')">去 ${venueNames[targetId]}</button>`;
         }
     });
-    return `
-        <div class="iw-content">
-            <h3>${props.name || '未知'}</h3>
-            ${imgHtml}
-            <div class="info-row"><strong>类型</strong>${props.sport_types || '暂无'}</div>
-            <div class="info-row"><strong>楼层信息</strong>${props.floor_info || '暂无'}</div>
-            <div class="switch-zone">
-                <p>从这里去其他场馆：</p>
-                ${switchButtons}
-            </div>
+    // 完整内容（存起来，最小化后可恢复）
+    const fullHtml = `
+        <button class="iw-min-btn" onclick="minimizeInfoWindow('${id}')" title="最小化">—</button>
+        <h3>${props.name || '未知'}</h3>
+        ${imgHtml}
+        <div class="info-row"><strong>类型</strong>${props.sport_types || '暂无'}</div>
+        <div class="info-row"><strong>楼层信息</strong>${props.floor_info || '暂无'}</div>
+        <div class="switch-zone">
+            <p>从这里去其他场馆：</p>
+            ${switchButtons}
         </div>
     `;
+    // 把完整内容挂到全局，供恢复
+    window._iwFull = window._iwFull || {};
+    window._iwFull[id] = fullHtml;
+
+    return `<div class="iw-content">${fullHtml}</div>`;
 }
 
-// 悬浮窗内的快捷导航
-window.quickNavigate = function(fromId, toId) {
-    startSelect.value = fromId;
-    endSelect.value = toId;
-    planRoute(fromId, toId);
+// 最小化：把当前弹窗内容换成胶囊
+window.minimizeInfoWindow = function(id) {
+    if (!currentInfoWindow) return;
+    currentInfoWindow.setContent(
+        `<div class="iw-collapsed" onclick="restoreInfoWindow('${id}')">
+            🏟️ ${venueNames[id] || '场馆'}　点击展开
+        </div>`
+    );
+};
+
+// 恢复完整内容
+window.restoreInfoWindow = function(id) {
+    if (!currentInfoWindow) return;
+    currentInfoWindow.setContent(
+        `<div class="iw-content">${window._iwFull[id] || ''}</div>`
+    );
 };
 
 // 渲染地图上的标记
