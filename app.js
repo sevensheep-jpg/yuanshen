@@ -95,17 +95,25 @@ function planRoute(startId, endId) {
         map: map, hideMarkers: true,
         lineOptions: { strokeColor: "#1e3a8a", strokeWeight: 6, strokeOpacity: 0.9, showDir: true, lineJoin: 'round' }
     });
+
     walking.search(realCoords[startId], realCoords[endId], (status) => {
         if (status === 'complete') {
             currentRouteRenderer = walking;
             map.setFitView(null, false, [100, 100, 100, 100]);
-            // 路线画好后，若 QGIS 有对应指引就弹出来
+
             if (guide) {
+                // 指引弹窗也走最小化体系，存进 iwFullContent，用 route 作为 id
+                const routeKey = 'route_' + startId + '_' + endId;
+                const full = `
+                    <button class="iw-min-btn" onclick="minimizeInfoWindow('${routeKey}')" title="最小化">—</button>
+                    <h3>🚶 园区步行指引</h3>
+                    <div class="info-row">${guide}</div>
+                `;
+                iwFullContent[routeKey] = full;
+
                 currentInfoWindow = new AMap.InfoWindow({
                     isCustom: true, autoMove: true, offset: new AMap.Pixel(0, -35),
-                    content: `<div class="iw-content" style="min-width:240px">
-                        <h3>🚶 园区步行指引</h3><div class="info-row">${guide}</div>
-                    </div>`
+                    content: `<div class="iw-content">${full}</div>`
                 });
                 currentInfoWindow.open(map, realCoords[startId]);
             }
@@ -114,6 +122,7 @@ function planRoute(startId, endId) {
         }
     });
 }
+
 
 routeBtn.onclick = () => { planRoute(startSelect.value, endSelect.value); };
 
@@ -141,16 +150,21 @@ function createInfoWindowHTML(id, props) {
     return `<div class="iw-content">${full}</div>`;
 }
 
-window.minimizeInfoWindow = function(id) {
+window.minimizeInfoWindow = function(key) {
     if (!currentInfoWindow) return;
+    const label = venueNames[key] || '园区指引';
     currentInfoWindow.setContent(
-        `<div class="iw-collapsed" onclick="restoreInfoWindow('${id}')">🏟️ ${venueNames[id] || '场馆'}　点击展开</div>`
+        `<div class="iw-collapsed" onclick="restoreInfoWindow('${key}')">🏟️ ${label}　点击展开</div>`
     );
 };
-window.restoreInfoWindow = function(id) {
+
+window.restoreInfoWindow = function(key) {
     if (!currentInfoWindow) return;
-    currentInfoWindow.setContent(`<div class="iw-content">${iwFullContent[id] || ''}</div>`);
+    currentInfoWindow.setContent(
+        `<div class="iw-content">${iwFullContent[key] || ''}</div>`
+    );
 };
+
 window.quickNavigate = function(fromId, toId) {
     startSelect.value = fromId;
     endSelect.value = toId;
