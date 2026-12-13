@@ -163,3 +163,13 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
 }
 .iw-collapsed:hover { background: #152c6b; }
+/* 指引/场馆头部一行：标题 + 最小化按钮 */
+.guide-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; }
+.guide-head h3 { border-bottom: none; margin-bottom: 0; }
+.iw-min-btn { background: #e8f0fe; color: #1e3a8a; border: none; border-radius: 50%; width: 26px; height: 26px; font-size: 16px; cursor: pointer; line-height: 1; }
+.iw-min-btn:hover { background: #1e3a8a; color: #fff; }
+/* 最小化胶囊 */
+.iw-collapsed { background: #1e3a8a; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(30,58,138,0.4); white-space: nowrap; }
+.guide-box { min-width: 240px; }
+#stop-follow-btn { padding: 10px 20px; background: #d93025; color: #fff; border: none; border-radius: 25px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+#stop-follow-btn:hover { background: #b3261e; }
