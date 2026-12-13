@@ -23,7 +23,10 @@ const venueImages = {
 };
 const recommendGate = { "V1": "G1", "V2": "G3", "V3": "G6", "V4": "G6", "V5": "G6" };
 const venueNames = { "V1": "体育场", "V2": "体育馆", "V3": "游泳馆", "V4": "乒羽中心", "V5": "网球中心" };
-
+const todayNotices = {
+    "V2": "场地提示：体育馆二层羽毛球场 3号、4号场地今日包场，散客请前往其他场地。",
+    "V3": "紧急通知：今日下午 14:00-17:00 游泳馆设备检修暂停开放，请前往其他场馆。"
+};
 let currentRouteRenderer = null;
 let venuesFeaturesData = [];
 let routeLines = [];          // 高德返回的路线折线点，用于偏离判定
@@ -246,18 +249,25 @@ function createInfoWindowHTML(id, props) {
     let imgHtml = imgs.length > 0 ? `<div class="venue-gallery">` : '';
     imgs.forEach(img => { imgHtml += `<img src="${img}" onclick="window.open(this.src)">`; });
     if (imgs.length > 0) imgHtml += `</div>`;
+
     let switchButtons = '';
     Object.keys(venueNames).forEach(targetId => {
         if (targetId !== id) {
             switchButtons += `<button class="switch-btn" onclick="quickNavigate('${id}', '${targetId}')">去 ${venueNames[targetId]}</button>`;
         }
     });
+
+    // 获取当前场馆的特情公告，如果没有则留空
+    const notice = todayNotices[id] || '';
+    const noticeHtml = notice ? `<div class="warn-notice">${notice}</div>` : '';
+
     return `
         <div class="iw-content">
             <div class="guide-head">
                 <h3>${props.name || '未知'}</h3>
                 <button class="iw-min-btn" onclick="window.minimizeVenue()">—</button>
             </div>
+            ${noticeHtml}  <!-- 把公告放在最上面，第一眼就能看到 -->
             ${imgHtml}
             <div class="info-row"><strong>类型</strong>${props.sport_types || '暂无'}</div>
             <div class="info-row"><strong>楼层信息</strong>${props.floor_info || '暂无'}</div>
